@@ -13,6 +13,7 @@ import NotFoundPage from "./pages/NotFoundPage";
 import PerformancePage from "./pages/PerformancePage";
 import UsersPage from "./pages/UsersPage";
 import TasksPage from "./pages/TasksPage";
+import PatternsPage from "./pages/PatternsPage";
 import UserDetailsPage from "./pages/UserDetailsPage";
 
 function App() {
@@ -30,6 +31,7 @@ function App() {
         <Route path="performance" element={<PerformancePage />} />
         <Route path="users" element={<UsersPage />} />
         <Route path="tasks" element={<TasksPage />} />
+        <Route path="patterns" element={<PatternsPage />} />
         <Route path="users/:id" element={<UserDetailsPage />} />
 
         {/* Защищённые маршруты: гость будет перенаправлен на /login */}
