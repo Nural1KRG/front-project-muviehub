@@ -79,6 +79,10 @@ npm run dev      # откроется http://localhost:5173 (перед запу
 3. **useMemo** — «+» у счётчика: без оптимизации в консоли каждый раз «фильтрация…», «расчёт средних…», «calculateSomething…»; с оптимизацией — ничего. Смена поиска/жанра/сортировки пересчитывает всё корректно.
 4. **1000 фильмов** — вкладка «1000 фильмов»: без оптимизации «+» перерисовывает 1000 карточек и заметно тормозит; с оптимизацией — мгновенно, в консоли `перерисовано: 0`.
 
+## Homework 11 — тесты (Vitest + React Testing Library)
+Запуск: `npm install`, затем `npm test` (разовый прогон) или `npm run test:watch`. Task Manager в браузере: `/tasks`.
+Файлы: `src/task-manager/` (App, TaskForm, TaskList, TaskItem, TaskFilter и тесты `*.test.jsx`), `src/pages/UsersPage.test.jsx`, `src/pages/TasksPage.jsx`, `src/test/setup.js`, `vitest.config.js`.
+
 ---
 # Подготовка к Lab 2 (Props)
 

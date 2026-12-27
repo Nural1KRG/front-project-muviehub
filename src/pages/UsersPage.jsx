@@ -12,7 +12,7 @@ function UsersPage() {
   const { data: users, loading, error, refetch } = useFetch(USERS_URL);
   const [search, setSearch] = useState("");
   const [company, setCompany] = useState("All");
-  const debouncedSearch = useDebounce(search, 500); // поиск применяется через 500 мс после последнего символа  
+  const debouncedSearch = useDebounce(search, 500); // поиск применяется через 500 мс после последнего символа
 
   useEffect(() => {
     document.title = "MovieHub — Users";

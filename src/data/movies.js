@@ -32,6 +32,9 @@ export const navItems = [
   { id: 2, label: "Фильмы", link: "/movies" },
   { id: 3, label: "Избранное", link: "/favorites" },
   { id: 4, label: "О проекте", link: "/about" },
+  { id: 5, label: "Пользователи", link: "/users" },
+  { id: 6, label: "Задачи", link: "/tasks" },
+  { id: 6, label: "Производительность", link: "/performance" },
 ];
 export const stats = [
   { id: 1, title: "Movies", value: "10,000+", change: 12, isPositive: true },
