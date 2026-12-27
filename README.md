@@ -52,6 +52,9 @@ npm run dev      # откроется http://localhost:5173 (перед запу
 
 **Как проверить на защите:** поиск `inter` (результат через ~0,5 с); смена жанра меняет заголовок вкладки; ♥ → счётчик, toast, перезагрузка страницы (favorites остались); Esc / клик мимо / ✕ закрывают окно; сузить окно <768 px → меню ☰; переключить тему ОС.
 
+## Homework 5 — Context API
+`src/context/`: `ThemeContext.jsx` (`useTheme`: theme, isDarkMode, toggleTheme; localStorage `theme`; без выбора — системная тема), `AuthContext.jsx` (`useAuth`: user, isAuthenticated, login, logout; localStorage `user`), `FavoritesContext.jsx` (`useFavorites`: favorites, totalCount, addToFavorites, removeFromFavorites, clearFavorites, isFavorite; localStorage `favorites`). Провайдеры подключены в `main.jsx`. Header и MovieCard читают контексты напрямую; состояние темы и избранного убрано из App. Новый компонент: `LoginForm.jsx` (окно входа в Header).
+
 ---
 # Подготовка к Lab 2 (Props)
 

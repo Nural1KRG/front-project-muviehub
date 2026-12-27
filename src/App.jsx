@@ -19,6 +19,8 @@ import ScrollProgress from "./components/ScrollProgress";
 import Footer from "./components/Footer";
 import { movies as moviesData, categories, stats, socialLinks, genreColors } from "./data/movies";
 import { reviews } from "./data/reviews";
+import { useTheme } from "./context/ThemeContext";
+import { useFavorites } from "./context/FavoritesContext";
 
 const PAGE_SIZE = 6;       // фильмов на одной странице
 const LOADING_DELAY = 800; // имитация медленной сети, мс
@@ -33,9 +35,11 @@ function sortMovies(list, sortBy) {
 }
 
 function App() {
+  // Тема и toast приходят из контекстов (состояние темы и избранного больше не живёт в App)
+  const { isDarkMode } = useTheme();
+  const { toast } = useFavorites();
+
   // ───────────── LAB 3 · useState ─────────────
-  // 1. Тема: хранит true/false; по кнопке в Header переключается, меняется CSS-класс .app / .app dark
-  const [isDarkMode, setIsDarkMode] = useState(false);
   // 2. Модальное окно: isModalOpen — открыто ли, selectedMovie — какой фильм показать
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedMovie, setSelectedMovie] = useState(null);
@@ -47,27 +51,14 @@ function App() {
   const [currentPage, setCurrentPage] = useState(1);
   // 8. Сортировка: выбранный вариант в SortDropdown
   const [sortBy, setSortBy] = useState("rating-desc");
-  // 7. Избранное: массив id фильмов. Общее состояние на уровне App — от него зависят счётчик в Header и все карточки
-  const [favorites, setFavorites] = useState([]);
 
   // ───────────── LAB 4 · состояния для эффектов ─────────────
   const [movies, setMovies] = useState([]);                    // список, загруженный в useEffect
   const [loading, setLoading] = useState(true);                // показывать «Loading movies...»
-  const [favoritesLoaded, setFavoritesLoaded] = useState(false); // прочитан ли localStorage (чтобы не затереть его пустым списком)
   const [debouncedQuery, setDebouncedQuery] = useState("");    // поисковый запрос после паузы 500 мс
   const [view, setView] = useState({ items: [], totalPages: 1, totalFound: 0 }); // что показывать на текущей странице
-  const [toast, setToast] = useState(null);                    // { id, message } или null
 
   // ───────────── LAB 4 · useEffect ─────────────
-
-  // 15. Системная тема. Запуск: один раз. Делает: берёт тему ОС и следит за её сменой. Deps: []. Cleanup: removeEventListener
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    setIsDarkMode(media.matches);
-    const handleChange = (event) => setIsDarkMode(event.matches);
-    media.addEventListener("change", handleChange);
-    return () => media.removeEventListener("change", handleChange);
-  }, []);
 
   // 1 + 13. Первичная загрузка фильмов. Запуск: один раз. Делает: fetch + задержка 800 мс, затем setMovies/setLoading.
   // Deps: []. Cleanup: controller.abort() отменяет незавершённый запрос, clearTimeout — отложенное обновление
@@ -95,26 +86,6 @@ function App() {
       clearTimeout(timer);
     };
   }, []);
-
-  // 3. Загрузка избранного из localStorage. Запуск: один раз. Deps: []. Cleanup: нет
-  useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem("favorites"));
-      if (Array.isArray(saved)) {
-        setFavorites(saved);
-      }
-    } catch (error) {
-      // повреждённые данные игнорируем
-    }
-    setFavoritesLoaded(true);
-  }, []);
-
-  // 2. Сохранение избранного. Запуск: при каждом изменении favorites (после того как загрузка из localStorage прошла).
-  // Без проверки favoritesLoaded первый запуск записал бы пустой массив поверх сохранённых данных. Cleanup: нет
-  useEffect(() => {
-    if (!favoritesLoaded) return;
-    localStorage.setItem("favorites", JSON.stringify(favorites));
-  }, [favorites, favoritesLoaded]);
 
   // 4. document.title. Запуск: при смене категории. Deps: [selectedCategory]. Cleanup: нет
   useEffect(() => {
@@ -153,25 +124,12 @@ function App() {
     window.scrollTo(0, 0);
   }, [currentPage]);
 
-  // 12. Toast. Запуск: когда появилось новое уведомление; через 3 секунды скрывает его. Deps: [toast]. Cleanup: clearTimeout
-  useEffect(() => {
-    if (!toast) return;
-    const timer = setTimeout(() => setToast(null), 3000);
-    return () => clearTimeout(timer);
-  }, [toast]);
-
   // ───────────── Обработчики ─────────────
   const openModal = (movie) => {
     setSelectedMovie(movie);
     setIsModalOpen(true);
   };
   const closeModal = useCallback(() => setIsModalOpen(false), []);
-
-  const handleToggleFavorite = (movie) => {
-    const isAdded = favorites.includes(movie.id);
-    setFavorites(isAdded ? favorites.filter((id) => id !== movie.id) : [...favorites, movie.id]);
-    setToast({ id: Date.now(), message: isAdded ? "Movie removed from favorites" : "Movie added to favorites" });
-  };
 
   // При смене категории / сортировки возвращаемся на 1-ю страницу
   const handleSelectCategory = (category) => {
@@ -190,8 +148,6 @@ function App() {
     <MovieCard
       key={movie.id}
       {...movie}
-      isFavorite={favorites.includes(movie.id)}
-      onToggleFavorite={() => handleToggleFavorite(movie)}
       onDetails={() => openModal(movie)}
     />
   );
@@ -199,7 +155,7 @@ function App() {
   return (
     <div className={isDarkMode ? "app dark" : "app"}>
       <ScrollProgress />
-      <Header isDarkMode={isDarkMode} onToggleTheme={() => setIsDarkMode(!isDarkMode)} favoritesCount={favorites.length} />
+      <Header />
 
       <HeroSection
         heading="Discover Your Next Favorite Movie"
