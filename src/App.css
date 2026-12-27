@@ -209,3 +209,17 @@ a.btn{display:inline-block;text-decoration:none;text-align:center}
 .paccordion-content{padding:14px 16px;color:var(--muted)}
 .plist{padding-left:20px;display:flex;flex-direction:column;gap:6px}
 @media(max-width:600px){.playout-body{flex-direction:column}.playout-sidebar{width:auto;border-right:0;border-bottom:1px solid var(--line)}}
+
+/* ===== Homework 13: Form Builder ===== */
+.fb-input{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:400 15px Inter,sans-serif;min-width:0}
+.fb{display:flex;flex-direction:column;gap:20px;margin-top:12px}
+.fb-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;align-items:start}
+.fb-columns h3{margin-bottom:12px}
+.fb-editor{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;margin-bottom:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.fb-editor>.fb-input:first-child{flex:1;min-width:140px}
+.fb-check{display:inline-flex;align-items:center;gap:8px}
+.fb-options{display:flex;flex-direction:column;gap:6px;width:100%;color:var(--muted);font-size:.9rem}
+.fb-preview{display:flex;flex-direction:column;gap:16px}
+.fb-field{display:flex;flex-direction:column;gap:6px}
+.fb-field label{font-weight:500}.fb-required{color:var(--red-text)}
+.register-result pre{white-space:pre-wrap;word-break:break-word;margin-top:8px}
