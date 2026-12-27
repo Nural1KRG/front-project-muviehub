@@ -17,7 +17,7 @@ function PerformancePage() {
       <section>
         <SectionHeader
           title="Оптимизация рендеров"
-          subtitle=" "
+          subtitle="Откройте консоль браузера (F12 → Console) и сравните режимы «без оптимизации» и «с оптимизацией»"
           align="left"
         />
         <div className="tabs">

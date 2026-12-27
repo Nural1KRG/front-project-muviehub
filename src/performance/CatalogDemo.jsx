@@ -78,7 +78,7 @@ function CatalogDemo() {
 
       <div className="perf-panel">
         <div className="perf-counter">
-          <span>Счётчик :</span>
+          <span>Счётчик (не влияет на список):</span>
           <Counter value={count} onChange={setCount} />
         </div>
         <span>В избранном: <strong>{totalCount}</strong></span>

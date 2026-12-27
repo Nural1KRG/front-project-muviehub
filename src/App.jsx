@@ -11,6 +11,8 @@ import RegisterPage from "./pages/RegisterPage";
 import ProfilePage, { ProfileOverview } from "./pages/ProfilePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import PerformancePage from "./pages/PerformancePage";
+import UsersPage from "./pages/UsersPage";
+import UserDetailsPage from "./pages/UserDetailsPage";
 
 function App() {
   return (
@@ -25,6 +27,8 @@ function App() {
         <Route path="login" element={<LoginPage />} />
         <Route path="register" element={<RegisterPage />} />
         <Route path="performance" element={<PerformancePage />} />
+        <Route path="users" element={<UsersPage />} />
+        <Route path="users/:id" element={<UserDetailsPage />} />
 
         {/* Защищённые маршруты: гость будет перенаправлен на /login */}
         <Route element={<ProtectedRoute />}>

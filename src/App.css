@@ -162,3 +162,12 @@ a.btn{display:inline-block;text-decoration:none;text-align:center}
 .perf-meta{color:var(--muted);font-size:.9rem}
 .perf-item .btn{padding:6px 12px;font-size:.85rem;align-self:flex-start;margin-top:4px}
 .footer-link{color:var(--muted);font-size:.9rem;text-decoration:underline}.footer-link:hover{color:var(--text)}
+
+/* ===== Homework 10: Users ===== */
+.user-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.user-card p,.user-details p,.post p{color:var(--muted)}
+.user-card .btn{margin-top:8px}
+.user-details{display:flex;flex-direction:column;gap:6px;padding:24px 0}
+.posts{list-style:none;padding:0;display:flex;flex-direction:column;gap:14px}
+.post{padding:16px 20px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.post h3{font-size:1.05rem;margin-bottom:6px}
