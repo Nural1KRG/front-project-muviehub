@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
 
 const countries = ["Казахстан", "Россия", "Беларусь", "Узбекистан", "Другая страна"];
 const genders = ["Мужской", "Женский"];
@@ -33,8 +31,6 @@ function validate(data) {
 }
 
 function RegisterForm() {
-  const { register } = useAuth();
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState(initialData);
   const [errors, setErrors] = useState({});
   const [submittedData, setSubmittedData] = useState(null); // null — успешной отправки ещё не было
@@ -60,32 +56,19 @@ function RegisterForm() {
     applyChange({ ...formData, [name]: value }, name);
   };
 
-  // Отдельная обработка checkbox: добавляет или убирает жанр в массиве
+  
   const handleSkillChange = (event) => {
     const { value, checked } = event.target;
     const skills = checked ? [...formData.skills, value] : formData.skills.filter((s) => s !== value);
     applyChange({ ...formData, skills }, "skills");
   };
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = (event) => {
     event.preventDefault();
     const foundErrors = validate(formData);
     setErrors(foundErrors);
     if (Object.keys(foundErrors).length > 0) {
       setSubmittedData(null);
-      return;
-    }
-    // Создаём аккаунт (пароль хешируется внутри); успех показываем только после результата
-    setIsSubmitting(true);
-    const result = await register(formData);
-    setIsSubmitting(false);
-    if (!result.ok) {
-      setSubmittedData(null);
-      setErrors(
-        result.error === "duplicate"
-          ? { email: "Этот email уже зарегистрирован" }
-          : { form: "Не удалось создать аккаунт в этом браузере. Попробуйте открыть сайт через localhost или https." }
-      );
       return;
     }
     const { password, ...safeData } = formData; // пароль в результат не попадает
@@ -170,9 +153,8 @@ function RegisterForm() {
           <textarea name="about" rows="4" placeholder="Необязательно" value={formData.about} onChange={handleChange} />
         </label>
 
-        {error("form")}
         <div className="form-actions">
-          <button type="submit" className="btn btn-primary" disabled={isSubmitting}>Зарегистрироваться</button>
+          <button type="submit" className="btn btn-primary">Зарегистрироваться</button>
           <button type="button" className="btn btn-outline" onClick={handleReset}>Сбросить</button>
         </div>
       </form>
@@ -190,7 +172,6 @@ function RegisterForm() {
             <dt>Любимые жанры</dt><dd>{submittedData.skills.join(", ")}</dd>
             <dt>Любимый фильм</dt><dd>{submittedData.about.trim() || "Не указан"}</dd>
           </dl>
-          <p className="form-note">Аккаунт создан. Теперь можно <Link to="/login">войти</Link> с этим email и паролем.</p>
           <button type="button" className="btn btn-secondary" onClick={handleReset}>Очистить форму</button>
         </div>
       )}
