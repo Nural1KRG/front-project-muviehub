@@ -29,12 +29,10 @@ export const genreColors = { Action: "red", Horror: "red", Comedy: "yellow", Dra
 export const categories = ["All", "Action", "Comedy", "Drama", "Horror", "Sci-Fi"];
 export const navItems = [
   { id: 1, label: "Главная", link: "/" },
-  { id: 2, label: "Фильмы", link: "/movies" },
+  { id: 2, label: "Фильмы", link: "/products" },
   { id: 3, label: "Избранное", link: "/favorites" },
-  { id: 4, label: "О проекте", link: "/about" },
-  { id: 5, label: "Пользователи", link: "/users" },
-  { id: 6, label: "Задачи", link: "/tasks" },
-  { id: 6, label: "Производительность", link: "/performance" },
+  { id: 4, label: "Корзина", link: "/cart" },
+  { id: 5, label: "О проекте", link: "/about" },
 ];
 export const stats = [
   { id: 1, title: "Movies", value: "10,000+", change: 12, isPositive: true },

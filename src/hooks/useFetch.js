@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { request } from "../services/api";
 
 // Загружает JSON по адресу url. Возвращает { data, loading, error, refetch }.
 // refetch() повторяет запрос: он меняет reloadKey, а эффект зависит от [url, reloadKey].
@@ -15,19 +16,11 @@ function useFetch(url) {
       setLoading(true);
       setError(null);
       try {
-        const response = await fetch(url, { signal: controller.signal });
-        if (!response.ok) {
-          throw new Error(`Ошибка сервера: ${response.status}`); // HTTP-ошибка (404, 500 и т.д.)
-        }
-        setData(await response.json());
+        setData(await request(url, { signal: controller.signal }));
       } catch (err) {
         if (err.name === "AbortError") return; // запрос отменён (смена url или уход со страницы)
         setData(null);
-        setError(
-          err instanceof TypeError
-            ? "Не удалось связаться с сервером. Проверьте подключение к интернету." // API недоступен
-            : err.message
-        );
+        setError(err.message);
       } finally {
         if (!controller.signal.aborted) {
           setLoading(false);

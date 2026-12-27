@@ -1,80 +1,74 @@
 import { createContext, useContext, useState, useEffect, useMemo, useCallback, useRef } from "react";
+import { readJSON, writeJSON } from "../utils/storage";
+import { useToast } from "./ToastContext";
 
 const FavoritesContext = createContext(null);
 const STORAGE_KEY = "favorites";
 
 // В избранном хранятся объекты фильмов; значения неправильного формата (например, старый список id) отбрасываются
 function readSavedFavorites() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    return Array.isArray(saved) ? saved.filter((m) => m && typeof m === "object" && "id" in m) : [];
-  } catch {
-    return [];
-  }
+  const saved = readJSON(STORAGE_KEY, []);
+  return Array.isArray(saved) ? saved.filter((m) => m && typeof m === "object" && "id" in m) : [];
 }
 
 export function FavoritesProvider({ children }) {
   const [favorites, setFavorites] = useState(readSavedFavorites);
-  // toast — уведомление о действии с избранным: { id, message } или null
-  const [toast, setToast] = useState(null);
+  const { showToast } = useToast();
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
-    } catch {
-      // localStorage недоступен
-    }
+    writeJSON(STORAGE_KEY, favorites);
   }, [favorites]);
 
-  // Уведомление исчезает через 3 секунды; cleanup отменяет таймер
-  useEffect(() => {
-    if (!toast) return;
-    const timer = setTimeout(() => setToast(null), 3000);
-    return () => clearTimeout(timer);
-  }, [toast]);
-
-  // Свежий список для обработчиков: так add/remove не зависят от favorites и сохраняют одну и ту же ссылку
-  // между рендерами (это нужно React.memo-компонентам, которые получают их через props — см. страницу /performance)
+  // Свежий список для обработчиков: функции ниже не зависят от favorites и сохраняют одну ссылку между
+  // рендерами — это нужно, чтобы React.memo у ProductCard не перерисовывал все карточки при каждом изменении.
   const favoritesRef = useRef(favorites);
   favoritesRef.current = favorites;
-
-  const notify = useCallback((message) => setToast({ id: Date.now(), message }), []);
 
   const addToFavorites = useCallback(
     (movie) => {
       if (favoritesRef.current.some((m) => m.id === movie.id)) return;
       setFavorites((prev) => [...prev, movie]);
-      notify("Movie added to favorites");
+      showToast("Фильм добавлен в избранное");
     },
-    [notify]
+    [showToast]
   );
 
   const removeFromFavorites = useCallback(
     (movieId) => {
       setFavorites((prev) => prev.filter((m) => m.id !== movieId));
-      notify("Movie removed from favorites");
+      showToast("Фильм удалён из избранного");
     },
-    [notify]
+    [showToast]
+  );
+
+  const toggleFavorite = useCallback(
+    (movie) => {
+      if (favoritesRef.current.some((m) => m.id === movie.id)) removeFromFavorites(movie.id);
+      else addToFavorites(movie);
+    },
+    [addToFavorites, removeFromFavorites]
   );
 
   const clearFavorites = useCallback(() => {
     setFavorites([]);
-    notify("Favorites cleared");
-  }, [notify]);
+    showToast("Избранное очищено");
+  }, [showToast]);
 
-  const isFavorite = useCallback((movieId) => favorites.some((m) => m.id === movieId), [favorites]);
+  // Множество id для быстрой проверки «этот фильм в избранном?»
+  const favoriteIds = useMemo(() => new Set(favorites.map((m) => m.id)), [favorites]);
 
   const value = useMemo(
     () => ({
       favorites,
+      favoriteIds,
       totalCount: favorites.length,
-      toast,
+      isFavorite: (movieId) => favoriteIds.has(movieId),
       addToFavorites,
       removeFromFavorites,
+      toggleFavorite,
       clearFavorites,
-      isFavorite,
     }),
-    [favorites, toast, addToFavorites, removeFromFavorites, clearFavorites, isFavorite]
+    [favorites, favoriteIds, addToFavorites, removeFromFavorites, toggleFavorite, clearFavorites]
   );
   return <FavoritesContext.Provider value={value}>{children}</FavoritesContext.Provider>;
 }

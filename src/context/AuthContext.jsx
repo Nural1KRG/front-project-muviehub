@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, useMemo, useCallback } from "react";
 
-import { createAccount, checkCredentials } from "../utils/accounts";
+import { createAccount, checkCredentials } from "../services/accounts";
 
 const AuthContext = createContext(null);
 const STORAGE_KEY = "user";
@@ -41,14 +41,17 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(() => setUser(null), []);
 
+  // Изменение данных текущего пользователя (например, имени в настройках)
+  const updateUser = useCallback((changes) => setUser((prev) => (prev ? { ...prev, ...changes } : prev)), []);
+
   // Регистрация только создаёт аккаунт, текущим пользователем он не становится
   const register = useCallback((formData) => createAccount(formData), []);
   // Проверка email и пароля среди зарегистрированных аккаунтов: профиль или null
   const verifyCredentials = useCallback((email, password) => checkCredentials(email, password), []);
 
   const value = useMemo(
-    () => ({ user, isAuthenticated: user !== null, login, logout, register, verifyCredentials }),
-    [user, login, logout, register, verifyCredentials]
+    () => ({ user, isAuthenticated: user !== null, login, logout, updateUser, register, verifyCredentials }),
+    [user, login, logout, updateUser, register, verifyCredentials]
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

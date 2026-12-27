@@ -1,20 +1,17 @@
-import { useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import Container from "../components/Container";
-import SectionHeader from "../components/SectionHeader";
-import LoginForm from "../components/LoginForm";
+import Container from "../components/common/Container";
+import SectionHeader from "../components/common/SectionHeader";
+import LoginForm from "../components/auth/LoginForm";
 import { useAuth } from "../context/AuthContext";
+import usePageTitle from "../hooks/usePageTitle";
 
 function LoginPage() {
   const { login, verifyCredentials, isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   // Куда вернуть пользователя после входа: страница, на которую его не пустил ProtectedRoute, иначе каталог
-  const redirectTo = location.state?.from ?? "/movies";
-
-  useEffect(() => {
-    document.title = "MovieHub — Login";
-  }, []);
+  const redirectTo = location.state?.from ?? "/products";
+  usePageTitle("MovieHub — Login");
 
   // Сначала проверяем аккаунт; login() и переход — только при совпадении email и пароля
   const handleLogin = async (email, password) => {
@@ -34,7 +31,7 @@ function LoginPage() {
         {isAuthenticated ? (
           <div className="empty-page">
             <p>Вы вошли как {user.name}.</p>
-            <Link to="/movies" className="btn btn-primary">В каталог</Link>
+            <Link to="/products" className="btn btn-primary">В каталог</Link>
           </div>
         ) : (
           <>

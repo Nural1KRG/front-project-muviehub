@@ -48,9 +48,15 @@ export function ThemeProvider({ children }) {
     setTheme((prev) => (prev === "dark" ? "light" : "dark"));
   }, []);
 
+  // Явный выбор темы (например, в настройках профиля)
+  const chooseTheme = useCallback((nextTheme) => {
+    userChose.current = true;
+    setTheme(nextTheme);
+  }, []);
+
   const value = useMemo(
-    () => ({ theme, isDarkMode: theme === "dark", toggleTheme }),
-    [theme, toggleTheme]
+    () => ({ theme, isDarkMode: theme === "dark", toggleTheme, setTheme: chooseTheme }),
+    [theme, toggleTheme, chooseTheme]
   );
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

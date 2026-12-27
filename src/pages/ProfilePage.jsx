@@ -1,18 +1,19 @@
-import { useEffect } from "react";
-import { Link, NavLink, Outlet } from "react-router-dom";
-import Container from "../components/Container";
-import Badge from "../components/Badge";
+import { NavLink, Outlet } from "react-router-dom";
+import Container from "../components/common/Container";
+import Badge from "../components/common/Badge";
 import { useAuth } from "../context/AuthContext";
-import { useFavorites } from "../context/FavoritesContext";
+import usePageTitle from "../hooks/usePageTitle";
 
-// Родительский маршрут /profile: общая шапка профиля + <Outlet /> для вложенных страниц
+const tabs = [
+  { to: "/profile", label: "Обзор", end: true },
+  { to: "/profile/orders", label: "Заказы" },
+  { to: "/profile/settings", label: "Настройки" },
+];
+
+// Родительский маршрут /profile: шапка профиля + <Outlet /> для вложенных страниц (обзор, заказы, настройки)
 function ProfilePage() {
   const { user } = useAuth();
-  const { totalCount } = useFavorites();
-
-  useEffect(() => {
-    document.title = "MovieHub — Profile";
-  }, []);
+  usePageTitle("MovieHub — Profile");
 
   if (!user) return null;
   return (
@@ -26,25 +27,16 @@ function ProfilePage() {
             <Badge label={user.role} colorScheme="green" />
           </div>
         </div>
-        <nav className="tabs">
-          <NavLink to="/profile" end className={({ isActive }) => (isActive ? "active" : "")}>Обзор</NavLink>
-          <NavLink to="/profile/favorites" className={({ isActive }) => (isActive ? "active" : "")}>Избранное ({totalCount})</NavLink>
+        <nav className="tabs" aria-label="Разделы профиля">
+          {tabs.map((tab) => (
+            <NavLink key={tab.to} to={tab.to} end={tab.end} className={({ isActive }) => (isActive ? "active" : "")}>
+              {tab.label}
+            </NavLink>
+          ))}
         </nav>
         <Outlet />
       </section>
     </Container>
-  );
-}
-
-// Вложенный маршрут по умолчанию (index) для /profile
-export function ProfileOverview() {
-  const { user } = useAuth();
-  const { totalCount } = useFavorites();
-  return (
-    <div className="prose">
-      <p>Добро пожаловать, {user.name}! В избранном фильмов: {totalCount}.</p>
-      <p><Link to="/movies" className="btn btn-outline">Перейти в каталог</Link></p>
-    </div>
   );
 }
 export default ProfilePage;
