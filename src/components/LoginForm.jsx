@@ -1,21 +1,29 @@
 import { useState } from "react";
 
-// Форма входа: только email и пароль. Сервера нет, поэтому проверяется лишь формат данных;
-// пароль никуда не сохраняется и не передаётся дальше — в onSubmit уходят только данные профиля.
+// Форма входа: только email и пароль. onSubmit(email, password) — асинхронная проверка аккаунта,
+// возвращает текст ошибки (например, «Неверный email или пароль») или null при успехе.
 function LoginForm({ onSubmit }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
+  const [formError, setFormError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     const found = {};
-    if (!/^\S+@\S+\.\S+$/.test(email.trim())) found.email = "Введите корректный email";
+    if (!email.trim()) found.email = "Введите email";
     if (!password) found.password = "Введите пароль";
     setErrors(found);
+    setFormError("");
     if (Object.keys(found).length > 0) return;
-    const trimmed = email.trim();
-    onSubmit({ name: trimmed.split("@")[0], email: trimmed });
+
+    setIsSubmitting(true);
+    const error = await onSubmit(email.trim(), password);
+    if (error) {
+      setFormError(error);
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -24,7 +32,8 @@ function LoginForm({ onSubmit }) {
       {errors.email && <p className="form-error" role="alert">{errors.email}</p>}
       <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Пароль" aria-label="Пароль" autoComplete="current-password" />
       {errors.password && <p className="form-error" role="alert">{errors.password}</p>}
-      <button type="submit" className="btn btn-primary">Войти</button>
+      {formError && <p className="form-error" role="alert">{formError}</p>}
+      <button type="submit" className="btn btn-primary" disabled={isSubmitting}>Войти</button>
     </form>
   );
 }

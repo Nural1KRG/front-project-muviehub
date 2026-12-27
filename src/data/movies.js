@@ -19,6 +19,11 @@ export const movies = [
   { id: 16, title: "A Quiet Place", description: "Семья выживает в мире, где любой звук привлекает смертельно опасных существ.", imageUrl: poster("quietplace"), rating: 4.2, reviewsCount: 790, genre: "Horror", year: 2018, price: 2.49 },
   { id: 17, title: "The Matrix", description: "Хакер узнаёт, что привычный мир — симуляция, и присоединяется к восстанию против машин.", imageUrl: poster("matrix"), rating: 4.7, reviewsCount: 1680, genre: "Sci-Fi", year: 1999, price: 1.99 },
   { id: 18, title: "Arrival", description: "Лингвистка пытается понять язык пришельцев, прилетевших на Землю на загадочных кораблях.", imageUrl: poster("arrival"), rating: 4.4, reviewsCount: 705, genre: "Sci-Fi", year: 2016, price: 2.49 },
+  // --- Homework 9: ещё 4 фильма, чтобы в каталоге было больше 20 ---
+  { id: 19, title: "Avengers: Endgame", description: "Мстители собираются в последний раз, чтобы исправить катастрофу, уничтожившую половину жизни во Вселенной.", imageUrl: poster("endgame"), rating: 4.6, reviewsCount: 1890, genre: "Action", year: 2019, price: 3.49 },
+  { id: 20, title: "Shrek", description: "Огр спасает принцессу из башни, чтобы вернуть себе болото, и находит неожиданных друзей.", imageUrl: poster("shrek"), rating: 4.3, reviewsCount: 1210, genre: "Comedy", year: 2001, price: 1.49 },
+  { id: 21, title: "The Shining", description: "Писатель принимает работу зимнего смотрителя уединённого отеля, и дом начинает сводить его с ума.", imageUrl: poster("shining"), rating: 4.4, reviewsCount: 930, genre: "Horror", year: 1980, price: 1.99 },
+  { id: 22, title: "Dune", description: "Наследник знатного рода оказывается на опасной пустынной планете, от которой зависит судьба империи.", imageUrl: poster("dune"), rating: 4.5, reviewsCount: 1150, genre: "Sci-Fi", year: 2021, price: 3.49 },
 ];
 export const genreColors = { Action: "red", Horror: "red", Comedy: "yellow", Drama: "yellow", "Sci-Fi": "green" };
 export const categories = ["All", "Action", "Comedy", "Drama", "Horror", "Sci-Fi"];

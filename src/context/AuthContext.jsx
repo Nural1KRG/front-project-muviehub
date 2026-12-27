@@ -1,5 +1,7 @@
 import { createContext, useContext, useState, useEffect, useMemo, useCallback } from "react";
 
+import { createAccount, checkCredentials } from "../utils/accounts";
+
 const AuthContext = createContext(null);
 const STORAGE_KEY = "user";
 
@@ -28,8 +30,8 @@ export function AuthProvider({ children }) {
     }
   }, [user]);
 
-  // login принимает данные пользователя ({ name, email, ... }) и дополняет недостающие поля
-  const login = useCallback((userData) => {
+  // login делает пользователя текущим (сессия). Пароль в объект пользователя не попадает.
+  const login = useCallback(({ password, ...userData }) => { // eslint-disable-line no-unused-vars
     setUser({
       role: "Member",
       avatarUrl: `https://picsum.photos/seed/${encodeURIComponent(userData.name)}/80/80`,
@@ -39,9 +41,14 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(() => setUser(null), []);
 
+  // Регистрация только создаёт аккаунт, текущим пользователем он не становится
+  const register = useCallback((formData) => createAccount(formData), []);
+  // Проверка email и пароля среди зарегистрированных аккаунтов: профиль или null
+  const verifyCredentials = useCallback((email, password) => checkCredentials(email, password), []);
+
   const value = useMemo(
-    () => ({ user, isAuthenticated: user !== null, login, logout }),
-    [user, login, logout]
+    () => ({ user, isAuthenticated: user !== null, login, logout, register, verifyCredentials }),
+    [user, login, logout, register, verifyCredentials]
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

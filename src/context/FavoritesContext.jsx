@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, useMemo, useCallback } from "react";
+import { createContext, useContext, useState, useEffect, useMemo, useCallback, useRef } from "react";
 
 const FavoritesContext = createContext(null);
 const STORAGE_KEY = "favorites";
@@ -33,29 +33,34 @@ export function FavoritesProvider({ children }) {
     return () => clearTimeout(timer);
   }, [toast]);
 
-  const notify = (message) => setToast({ id: Date.now(), message });
+  // Свежий список для обработчиков: так add/remove не зависят от favorites и сохраняют одну и ту же ссылку
+  // между рендерами (это нужно React.memo-компонентам, которые получают их через props — см. страницу /performance)
+  const favoritesRef = useRef(favorites);
+  favoritesRef.current = favorites;
+
+  const notify = useCallback((message) => setToast({ id: Date.now(), message }), []);
 
   const addToFavorites = useCallback(
     (movie) => {
-      if (favorites.some((m) => m.id === movie.id)) return;
-      setFavorites([...favorites, movie]);
+      if (favoritesRef.current.some((m) => m.id === movie.id)) return;
+      setFavorites((prev) => [...prev, movie]);
       notify("Movie added to favorites");
     },
-    [favorites]
+    [notify]
   );
 
   const removeFromFavorites = useCallback(
     (movieId) => {
-      setFavorites(favorites.filter((m) => m.id !== movieId));
+      setFavorites((prev) => prev.filter((m) => m.id !== movieId));
       notify("Movie removed from favorites");
     },
-    [favorites]
+    [notify]
   );
 
   const clearFavorites = useCallback(() => {
     setFavorites([]);
     notify("Favorites cleared");
-  }, []);
+  }, [notify]);
 
   const isFavorite = useCallback((movieId) => favorites.some((m) => m.id === movieId), [favorites]);
 

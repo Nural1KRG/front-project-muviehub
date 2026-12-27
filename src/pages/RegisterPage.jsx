@@ -12,7 +12,7 @@ function RegisterPage() {
   return (
     <Container maxWidth="640px">
       <section>
-        <SectionHeader title="Регистрация" subtitle=" " align="center" />
+        <SectionHeader title="Регистрация" subtitle="Учебная форма: данные никуда не отправляются" align="center" />
         <RegisterForm />
         <p className="form-note">Уже есть аккаунт? <Link to="/login">Войти</Link></p>
       </section>

@@ -196,5 +196,49 @@
     "genre": "Sci-Fi",
     "year": 2016,
     "price": 2.49
+  },
+  {
+    "id": 19,
+    "title": "Avengers: Endgame",
+    "description": "Мстители собираются в последний раз, чтобы исправить катастрофу, уничтожившую половину жизни во Вселенной.",
+    "imageUrl": "https://picsum.photos/seed/endgame/400/600",
+    "rating": 4.6,
+    "reviewsCount": 1890,
+    "genre": "Action",
+    "year": 2019,
+    "price": 3.49
+  },
+  {
+    "id": 20,
+    "title": "Shrek",
+    "description": "Огр спасает принцессу из башни, чтобы вернуть себе болото, и находит неожиданных друзей.",
+    "imageUrl": "https://picsum.photos/seed/shrek/400/600",
+    "rating": 4.3,
+    "reviewsCount": 1210,
+    "genre": "Comedy",
+    "year": 2001,
+    "price": 1.49
+  },
+  {
+    "id": 21,
+    "title": "The Shining",
+    "description": "Писатель принимает работу зимнего смотрителя уединённого отеля, и дом начинает сводить его с ума.",
+    "imageUrl": "https://picsum.photos/seed/shining/400/600",
+    "rating": 4.4,
+    "reviewsCount": 930,
+    "genre": "Horror",
+    "year": 1980,
+    "price": 1.99
+  },
+  {
+    "id": 22,
+    "title": "Dune",
+    "description": "Наследник знатного рода оказывается на опасной пустынной планете, от которой зависит судьба империи.",
+    "imageUrl": "https://picsum.photos/seed/dune/400/600",
+    "rating": 4.5,
+    "reviewsCount": 1150,
+    "genre": "Sci-Fi",
+    "year": 2021,
+    "price": 3.49
   }
 ]

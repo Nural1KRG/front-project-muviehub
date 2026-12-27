@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Logo from "./Logo";
 // Задание 15. copyrightText — строка, socialLinks — массив объектов (.map())
 function Footer({ copyrightText, socialLinks }) {
@@ -9,6 +10,7 @@ function Footer({ copyrightText, socialLinks }) {
           <a key={s.platform} href={s.url} aria-label={s.platform}>{s.icon}</a>
         ))}
       </div>
+      <Link to="/performance" className="footer-link">Performance demo</Link>
       <small>{copyrightText}</small>
     </footer>
   );
