@@ -6,7 +6,21 @@ export const movies = [
   { id: 4, title: "The Shawshank Redemption", description: "Банкир, несправедливо осуждённый на пожизненное, находит надежду в тюрьме Шоушенк.", imageUrl: poster("shawshank"), rating: 4.9, reviewsCount: 2010, genre: "Drama", year: 1994, price: 1.99 },
   { id: 5, title: "The Hangover", description: "Трое друзей просыпаются после мальчишника в Вегасе и не помнят, куда пропал жених.", imageUrl: poster("hangover"), rating: 4.1, reviewsCount: 760, genre: "Comedy", year: 2009, price: 0 },
   { id: 6, title: "The Conjuring", description: "Исследователи паранормального помогают семье, чей дом населён злой силой.", imageUrl: poster("conjuring"), rating: 4.3, reviewsCount: 934, genre: "Horror", year: 2013, price: 2.49 },
+  // --- Lab 3: добавлено ещё 12 фильмов, чтобы Pagination (6 на страницу) была заметна ---
+  { id: 7, title: "Mad Max: Fury Road", description: "Беглая воительница и Макс пересекают пустошь, спасаясь от армии тирана Несмертного Джо.", imageUrl: poster("madmax"), rating: 4.5, reviewsCount: 880, genre: "Action", year: 2015, price: 2.49 },
+  { id: 8, title: "Gladiator", description: "Преданный генерал становится гладиатором и мстит императору, уничтожившему его семью.", imageUrl: poster("gladiator"), rating: 4.6, reviewsCount: 1320, genre: "Action", year: 2000, price: 1.99 },
+  { id: 9, title: "John Wick", description: "Бывший киллер возвращается в мир преступников ради мести за любимого пса.", imageUrl: poster("johnwick"), rating: 4.4, reviewsCount: 1015, genre: "Action", year: 2014, price: 2.99 },
+  { id: 10, title: "Superbad", description: "Два школьных друга пытаются раздобыть алкоголь для вечеринки и влипают в приключения.", imageUrl: poster("superbad"), rating: 4.0, reviewsCount: 540, genre: "Comedy", year: 2007, price: 0 },
+  { id: 11, title: "Groundhog Day", description: "Телеведущий застревает в одном и том же дне и постепенно меняется сам.", imageUrl: poster("groundhog"), rating: 4.5, reviewsCount: 970, genre: "Comedy", year: 1993, price: 1.49 },
+  { id: 12, title: "Forrest Gump", description: "Простодушный Форрест случайно оказывается свидетелем главных событий американской истории.", imageUrl: poster("forrest"), rating: 4.8, reviewsCount: 1760, genre: "Drama", year: 1994, price: 1.99 },
+  { id: 13, title: "Parasite", description: "Бедная семья обманом устраивается на работу в дом богачей, и всё выходит из-под контроля.", imageUrl: poster("parasite"), rating: 4.7, reviewsCount: 1430, genre: "Drama", year: 2019, price: 3.49 },
+  { id: 14, title: "Whiplash", description: "Молодой барабанщик борется за место в оркестре под началом жестокого наставника.", imageUrl: poster("whiplash"), rating: 4.6, reviewsCount: 860, genre: "Drama", year: 2014, price: 2.49 },
+  { id: 15, title: "Get Out", description: "Чернокожий фотограф приезжает к родителям девушки и понимает: что-то здесь не так.", imageUrl: poster("getout"), rating: 4.3, reviewsCount: 820, genre: "Horror", year: 2017, price: 2.99 },
+  { id: 16, title: "A Quiet Place", description: "Семья выживает в мире, где любой звук привлекает смертельно опасных существ.", imageUrl: poster("quietplace"), rating: 4.2, reviewsCount: 790, genre: "Horror", year: 2018, price: 2.49 },
+  { id: 17, title: "The Matrix", description: "Хакер узнаёт, что привычный мир — симуляция, и присоединяется к восстанию против машин.", imageUrl: poster("matrix"), rating: 4.7, reviewsCount: 1680, genre: "Sci-Fi", year: 1999, price: 1.99 },
+  { id: 18, title: "Arrival", description: "Лингвистка пытается понять язык пришельцев, прилетевших на Землю на загадочных кораблях.", imageUrl: poster("arrival"), rating: 4.4, reviewsCount: 705, genre: "Sci-Fi", year: 2016, price: 2.49 },
 ];
+export const genreColors = { Action: "red", Horror: "red", Comedy: "yellow", Drama: "yellow", "Sci-Fi": "green" };
 export const categories = ["All", "Action", "Comedy", "Drama", "Horror", "Sci-Fi"];
 export const navItems = [
   { id: 1, label: "Home", link: "#home" },

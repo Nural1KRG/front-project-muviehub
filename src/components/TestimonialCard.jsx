@@ -1,4 +1,4 @@
-
+// Задание 12. Один отзыв пользователя
 function TestimonialCard({ authorName, authorRole, avatar, text, date }) {
   return (
     <figure className="testimonial">

@@ -1,4 +1,4 @@
-
+// Задание 11. categories — жанры, activeCategory — выбранный, onSelect — функция из App
 function CategoryFilter({ categories, activeCategory, onSelect }) {
   return (
     <div className="filter" id="genres">

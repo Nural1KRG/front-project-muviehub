@@ -1,4 +1,4 @@
-
+// Задание 9. score — оценка (0–5), reviewsCount — число отзывов
 function RatingStars({ score, reviewsCount }) {
   const full = Math.round(score);
   return (

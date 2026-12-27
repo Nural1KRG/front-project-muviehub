@@ -1,5 +1,5 @@
 import Button from "./Button";
-
+// Задание 7. Главный экран: тексты и кнопка настраиваются Props
 function HeroSection({ heading, subheading, buttonText, onButtonClick }) {
   return (
     <section className="hero" id="home">

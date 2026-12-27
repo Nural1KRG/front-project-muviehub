@@ -1,5 +1,5 @@
 import Logo from "./Logo";
-
+// Задание 15. copyrightText — строка, socialLinks — массив объектов (.map())
 function Footer({ copyrightText, socialLinks }) {
   return (
     <footer className="footer" id="about">

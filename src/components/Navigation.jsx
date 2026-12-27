@@ -1,4 +1,4 @@
-
+// Задание 5. navItems — массив ссылок сайта, выводится через .map()
 function Navigation({ navItems }) {
   return (
     <nav className="nav">
