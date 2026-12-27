@@ -1,10 +1,10 @@
-// Lab 3 · Задание 8. Выпадающий список сортировки. Выбранное значение (sortBy) хранится в App.
-const sortOptions = [
-  { value: "rating-desc", label: "Rating: High → Low" },
+// Lab 3 · Задание 8. Выпадающий список сортировки. Выбранное значение (sortBy) берётся из URL (?sort=...) на странице каталога.
+export const sortOptions = [
+  { value: "rating", label: "Rating: High → Low" },
   { value: "rating-asc", label: "Rating: Low → High" },
-  { value: "year-desc", label: "Year: New → Old" },
+  { value: "year", label: "Year: New → Old" },
   { value: "year-asc", label: "Year: Old → New" },
-  { value: "title-asc", label: "Title: A → Z" },
+  { value: "title", label: "Title: A → Z" },
   { value: "title-desc", label: "Title: Z → A" },
 ];
 

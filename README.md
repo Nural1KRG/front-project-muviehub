@@ -55,6 +55,22 @@ npm run dev      # откроется http://localhost:5173 (перед запу
 ## Homework 5 — Context API
 `src/context/`: `ThemeContext.jsx` (`useTheme`: theme, isDarkMode, toggleTheme; localStorage `theme`; без выбора — системная тема), `AuthContext.jsx` (`useAuth`: user, isAuthenticated, login, logout; localStorage `user`), `FavoritesContext.jsx` (`useFavorites`: favorites, totalCount, addToFavorites, removeFromFavorites, clearFavorites, isFavorite; localStorage `favorites`). Провайдеры подключены в `main.jsx`. Header и MovieCard читают контексты напрямую; состояние темы и избранного убрано из App. Новый компонент: `LoginForm.jsx` (окно входа в Header).
 
+## Homework 6 — React Router
+`npm install` подтянет `react-router-dom` (v6). `BrowserRouter` подключён один раз в `main.jsx`.
+
+| URL | Страница | Примечание |
+|---|---|---|
+| `/` | HomePage | Hero (кнопка → `useNavigate("/movies")`), Фильм дня, Trending, статистика, отзывы |
+| `/movies` | MoviesPage | поиск, жанр, сортировка и страница хранятся в URL: `/movies?search=inter&category=Sci-Fi&sort=title&page=2` |
+| `/movie/:id` | MovieDetailsPage | `useParams`; несуществующий id → сообщение «Фильм не найден» |
+| `/favorites` | FavoritesPage | избранное из FavoritesContext |
+| `/about` | AboutPage | |
+| `/login` | LoginPage | после `login()` → `navigate(from)` (страница, куда не пустил ProtectedRoute, иначе `/movies`) |
+| `/profile`, `/profile/favorites` | ProfilePage + `<Outlet/>` | **защищены** `ProtectedRoute` (гость → `/login`) |
+| `*` | NotFoundPage | последний маршрут |
+
+`layouts/MainLayout.jsx` = Header + `<Outlet/>` + Footer (+ Toast, ScrollProgress, класс темы). Меню — `NavLink` (активный пункт подчёркнут), карточка фильма — `Link`. Список фильмов теперь в `context/MoviesContext.jsx` (загрузка из Lab 4 перенесена из App). Логин-модалка из Header заменена страницей `/login`; `Modal` остался для быстрого просмотра «Фильма дня» на главной.
+
 ---
 # Подготовка к Lab 2 (Props)
 

@@ -1,33 +1,39 @@
 import { useState } from "react";
-import Button from "./Button";
-import { user as demoUser } from "../data/users";
 
-// Форма входа (учебная, без сервера): проверяет поля и передаёт данные в onSubmit
+// Форма входа: только email и пароль. onSubmit(email, password) — асинхронная проверка аккаунта,
+// возвращает текст ошибки (например, «Неверный email или пароль») или null при успехе.
 function LoginForm({ onSubmit }) {
-  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [error, setError] = useState("");
+  const [password, setPassword] = useState("");
+  const [errors, setErrors] = useState({});
+  const [formError, setFormError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    if (!name.trim()) {
-      setError("Введите имя");
-      return;
+    const found = {};
+    if (!email.trim()) found.email = "Введите email";
+    if (!password) found.password = "Введите пароль";
+    setErrors(found);
+    setFormError("");
+    if (Object.keys(found).length > 0) return;
+
+    setIsSubmitting(true);
+    const error = await onSubmit(email.trim(), password);
+    if (error) {
+      setFormError(error);
+      setIsSubmitting(false);
     }
-    if (!/^\S+@\S+\.\S+$/.test(email)) {
-      setError("Введите корректный email");
-      return;
-    }
-    onSubmit({ name: name.trim(), email: email.trim() });
   };
 
   return (
-    <form className="login-form" onSubmit={handleSubmit}>
-      <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Имя" aria-label="Имя" />
-      <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" aria-label="Email" />
-      {error && <p className="form-error" role="alert">{error}</p>}
-      <button type="submit" className="btn btn-primary">Войти</button>
-      <Button text="Войти как демо-пользователь" variant="outline" onClick={() => onSubmit(demoUser)} />
+    <form className="login-form" onSubmit={handleSubmit} noValidate>
+      <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" aria-label="Email" autoComplete="email" />
+      {errors.email && <p className="form-error" role="alert">{errors.email}</p>}
+      <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Пароль" aria-label="Пароль" autoComplete="current-password" />
+      {errors.password && <p className="form-error" role="alert">{errors.password}</p>}
+      {formError && <p className="form-error" role="alert">{formError}</p>}
+      <button type="submit" className="btn btn-primary" disabled={isSubmitting}>Войти</button>
     </form>
   );
 }

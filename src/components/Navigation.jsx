@@ -1,9 +1,19 @@
-// Задание 5. navItems — массив ссылок сайта, выводится через .map()
+import { NavLink } from "react-router-dom";
+
+// NavLink сам определяет активную ссылку (isActive) и не перезагружает страницу.
+// end нужен для "/", иначе «Главная» была бы активной на всех страницах.
 function Navigation({ navItems }) {
   return (
     <nav className="nav">
       {navItems.map((item) => (
-        <a key={item.id} href={item.link}>{item.label}</a>
+        <NavLink
+          key={item.id}
+          to={item.link}
+          end={item.link === "/"}
+          className={({ isActive }) => (isActive ? "active" : "")}
+        >
+          {item.label}
+        </NavLink>
       ))}
     </nav>
   );
